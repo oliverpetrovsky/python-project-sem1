@@ -1,7 +1,7 @@
 # python-project-sem1
 this is gonna be the most efficient project to earn full in history.
 
-GET / -> Hello
+GET / -> Hellon
 GET /health :: all
 POST /create :: all
 POST /login :: all
