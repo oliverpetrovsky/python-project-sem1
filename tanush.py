@@ -11,7 +11,16 @@ app = FastAPI(
 )
 
 # Defaults (starters)
-default_game = {"id": "lotm","title": "Lord of the Mysteries","publisher": "","price": 0,"copies": 1_000_000,"beingSold": False,"description": "i like moomos and niggets.","Year": 2020}
+default_game = {
+    "id": "game1",
+    "title": "Lord of the Mysteries",
+    "publisher": "",
+    "price": 0,
+    "copies": 1_000_000,
+    "beingSold": False,
+    "description": "i like moomos and niggets.",
+    "Year": 2020
+}
 default_player = {
     "id": "play1",
     "uname": "adam",
