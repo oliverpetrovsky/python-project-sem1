@@ -3,10 +3,10 @@ this is gonna be the most efficient project to earn full in history.
 
 ### API Endpoints Checklist
 - Shreyas's work
-  - [ ] `GET /` — All: Returns Hello
-  - [ ] `GET /health` — All
-  - [ ] `POST /create` — All
-  - [ ] `POST /login` — All
+  - [x] `GET /` — All: Returns Hello
+  - [x] `GET /health` — All
+  - [x] `POST /create` — All
+  - [x] `POST /login` — All
 
 #### Games
 - Abhinav's work
@@ -22,8 +22,8 @@ this is gonna be the most efficient project to earn full in history.
 
 #### User Profile
 - Tanmay's work
-  - [ ] `PATCH /me` — Player or Publisher: Update profile
-  - [ ] `GET /me` — Player or Publisher: View profile
+  - [x] `PATCH /me` — Player or Publisher: Update profile
+  - [x] `GET /me` — Player or Publisher: View profile
 
 #### Transactions
 - Harsh's work
