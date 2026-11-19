@@ -2,7 +2,7 @@ import json
 import os
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 app = FastAPI(
     title="Game Management API",
@@ -16,7 +16,8 @@ app = FastAPI(
 # 0 -> not logged in
 # 1 -> Player
 # 2 -> Publisher
-mode = 0
+global mode = 0
+
 default_game = {
     "id": "game1",
     "title": "Lord of the Mysteries",
@@ -26,6 +27,7 @@ default_game = {
     "beingSold": False,
     "description": "i like moomos and niggets.",
     "year": 2020
+    "owned by": [default_player["id"]]
 }
 default_player = {
     "id": "play1",
@@ -153,28 +155,64 @@ def parse_range(val, is_float=False):
         v = to_num(val)
         return v, v
 
-<<<<<<< HEAD
+
 #helper fucntions and classes(create your own ;])
-class PlayerIn(BaseModel):
+class UserIn(BaseModel):
     id: int = max([user["id"] for user in PLAYERS+PUBLISHERS]) + 1
-    uname: str = Field(min_length=1, max_length=50, examples="Roronoa Thunder")
-    pwd: str = Field(min_length=8, max_length=20, pwd.isalpha()=False, pwd.isnum()=False, pwd.isalnum()=True)
-    balance: int = Field(min_value = 0)
+    uname: str = Field(min_length=1, max_length=50, examples=["Roronoa Thunder"])
+    pwd: str = Field(min_length=8, max_length=20)
+    balance: int | None = Field(None, ge=0)
     games: list[int]
 
-class PublisherIn(BaseModel):
-    id: int = max([user["id"] for user in PLAYERS+PUBLISHERS]) + 1
-    uname: str = Field(min_length=1, max_length=50, examples="Roronoa Thunder")
-    pwd: str = Field(min_length=8, max_length=20, pwd.isalpha()=False, pwd.isnum()=False, pwd.isalnum()=True)
-    games: list[int]
+class UserLogin(BaseModel):
+    uname: str = Field(min_length=1, max_length=50, examples=["Roronoa Thunder"])
+    pwd: str = Field(min_length=8, max_length=20)
 
-=======
+
+@field_validator("uname")
+    @classmethod
+    def check_uname(cls, uname):
+        if uname in [user["uname"] for user in PLAYERS + PUBLISHERS]:
+            raise ValueError("Username is already taken. Please choose a new one.")
+        else:
+            return uname
+
+
+@field_validator("pwd")
+    @classmethod
+    def check_pwd(cls, pwd):
+        if pwd == None:
+            return None
+        elif not(pwd.isalpha()) and not(pwd.isnum()) and pwd.isalnum():
+            return pwd
+        else:
+            raise ValueError("Password must contain both letters and numbers.")
+
+def create_player(user: UserIn):
+    player = {"id": user.id, 
+              "uname": user.uname, 
+              "pwd" = user.pwd, 
+              "balance" = user.balance,
+              "games" = user.games
+              }
+    PLAYERS.append(player)
+    return player
+
+def create_publisher(user: UserIn):
+    publisher = {"id": user.id, 
+              "uname": user.uname, 
+              "pwd" = user.pwd, 
+              "games" = user.games
+              }
+    PUBLISHERS.append(publisher)
+    return publisher
+
+
 def isSubstring(full, search) -> bool:
     full = " ".join(full.split())
     search = " ".join(search.split())
 
     return search in full
->>>>>>> 9a760829ed1c2a78b903ec69a65f5388b0324784
 
 # actual shit
 @app.get("/", tags=["home"])
@@ -188,17 +226,45 @@ def greet():
 
 @app.get("/health", status_code=200, tags=["home"], summary="checks server health.")
 def health():
-<<<<<<< HEAD
     return {"status" : "ok"}
 
 
 @app.post("/create",status_code = 201, tags=["home"], summary = "signing up new users.")
-def create():
-    
-=======
-    return {"status": "ok"}
+def create(mode: int, user: UserIn):
+    if mode == 1:
+        new_player = create_player(user)
+        CURRENT_USER = new_player
+        return {"status": "user has been signed up."}
 
->>>>>>> 9a760829ed1c2a78b903ec69a65f5388b0324784
+    elif mode == 2:
+        new_publisher = create_publisher(user)
+        CURRENT_USER = new_publisher
+        return {"status": "user has been signed up."}
+
+    else:
+        raise HHTPException(422, "invalid mode. use '1' for player and '2' for publisher.")
+    
+
+@app.post("/login", status_code=200, response_model=Login, tags=["home"], summary = "login to a exisitng ID.")
+def login(cred: Login):
+    if cred.uname not in [user["uname"] for user in PLAYERS+PUBLISHERS]:
+        raise HTTPException(404, "Invalid credentials. Username not found.")
+    elif (cred.uname, cred.pwd) not in [(user["uname"], user["pwd"]) for user in PLAYERS+PUBLISHERS]:
+        raise HTTPException(422, "Invalid credentials. Username and password do not match.")
+    elif cred.uname in [user["uname"] for user in PLAYERS]:
+        mode = 1
+        for user in PLAYERS:
+            if (cred.uname == user["uname"]):
+                CURRENT_USER = user
+        return {"status": "login credentials updated."}
+    elif cred.uname in [user["uname"] for user in PUBLISHERS]:
+        mode = 2
+        for user in PUBLISHERS:
+            if (cred.uname == user["uname"]):
+                CURRENT_USER = user
+        return {"status": "login credentials updated."}
+
+
 
 @app.get("/games", response_model=list[GameOut], tags=["games"], summary="List games")
 def list_games(
