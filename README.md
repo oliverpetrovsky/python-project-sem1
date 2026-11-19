@@ -32,3 +32,5 @@ this is gonna be the most efficient project to earn full in history.
   - [ ] `GET /purchases` — 
     - Player: View purchased games
     - Publisher: View sales of published games
+
+shreyas + tanush worked on shreyas.py (i mean he stole my file and worked on it but you get the idea)!
