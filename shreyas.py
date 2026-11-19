@@ -16,7 +16,7 @@ app = FastAPI(
 # 0 -> not logged in
 # 1 -> Player
 # 2 -> Publisher
-global mode = 0
+mode = 0
 default_game = {
     "id": "game1",
     "title": "Lord of the Mysteries",
@@ -119,12 +119,12 @@ def game_view(game):
     return {
         "id": game["id"],
         "title": game["title"],
-        "publisher": game.get("publisher",""),
+        "publisher": game.get("publisher", game.get("publisher_id", "")),
         "price": game["price"],
         "copies": game["copies"],
         "beingSold": game["beingSold"],
         "description": game["description"],
-        "year": game.get("year", 2020)
+        "year": game.get("year", game.get("Year", 2020)),
         "rating": avg_rating,
     }
 
@@ -153,6 +153,7 @@ def parse_range(val, is_float=False):
         v = to_num(val)
         return v, v
 
+<<<<<<< HEAD
 #helper fucntions and classes(create your own ;])
 class PlayerIn(BaseModel):
     id: int = max([user["id"] for user in PLAYERS+PUBLISHERS]) + 1
@@ -167,25 +168,37 @@ class PublisherIn(BaseModel):
     pwd: str = Field(min_length=8, max_length=20, pwd.isalpha()=False, pwd.isnum()=False, pwd.isalnum()=True)
     games: list[int]
 
+=======
+def isSubstring(full, search) -> bool:
+    full = " ".join(full.split())
+    search = " ".join(search.split())
+
+    return search in full
+>>>>>>> 9a760829ed1c2a78b903ec69a65f5388b0324784
 
 # actual shit
 @app.get("/", tags=["home"])
 def greet():
-    if toggle == 0:
+    if mode == 0:
         user = "guest"
     else:
         user = CURRENT_USER["uname"]
     return "Hi There, I am healthy wealthy & wise! and you are " + user + " i hope"
 
 
-@app.get("/health", status_code = 200, tags=["home"], summary = "checks server health.")
+@app.get("/health", status_code=200, tags=["home"], summary="checks server health.")
 def health():
+<<<<<<< HEAD
     return {"status" : "ok"}
 
 
 @app.post("/create",status_code = 201, tags=["home"], summary = "signing up new users.")
 def create():
     
+=======
+    return {"status": "ok"}
+
+>>>>>>> 9a760829ed1c2a78b903ec69a65f5388b0324784
 
 @app.get("/games", response_model=list[GameOut], tags=["games"], summary="List games")
 def list_games(
@@ -195,6 +208,7 @@ def list_games(
     beingSold: bool | None = None,
     year: str | None = None,
     rating: str | None = None,
+    search: str | None = None,
 ):
     min_rating, max_rating = parse_range(rating, is_float=True)
     min_price, max_price = parse_range(price)
@@ -206,7 +220,6 @@ def list_games(
         item = game_view(game)
         if publisher and publisher.lower() not in item["publisher"].lower():
             continue
-        
         if min_rating is not None and item["rating"] < min_rating:
             continue
         if max_rating is not None and item["rating"] > max_rating:
@@ -225,14 +238,14 @@ def list_games(
             continue
         if beingSold is not None and item["beingSold"] != beingSold:
             continue
+        if search is not None and not isSubstring(item["title"].lower(), search.lower()):
+            continue
         result.append(item)
     return result
 
-@app.get("/games/{game_id}"), response_model=GameOut, tags=["games"], summary="get a game")
+@app.get("/games/{game_id}", response_model=GameOut, tags=["games"], summary="get a game")
 def get_game(game_id: str):
     for game in GAMES:
-        if (game["id"] == game_id):
+        if game["id"] == game_id:
             return game_view(game)
-    raise HTTPException(status_code=404,"Game Not Found")
-
-
+    raise HTTPException(status_code=404, detail="Game Not Found")
