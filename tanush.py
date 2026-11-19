@@ -11,6 +11,7 @@ app = FastAPI(
 )
 
 # Defaults (starters)
+global count = 0
 default_game = {
     "id": "game1",
     "title": "Lord of the Mysteries",
@@ -19,7 +20,7 @@ default_game = {
     "copies": 1_000_000,
     "beingSold": False,
     "description": "i like moomos and niggets.",
-    "Year": 2020
+    "year": 2020
 }
 default_player = {
     "id": "play1",
@@ -118,12 +119,12 @@ def game_view(game):
     return {
         "id": game["id"],
         "title": game["title"],
-        "publisher": game.get("publisher", game.get("publisher_id", "")),
+        "publisher": game.get("publisher",""),
         "price": game["price"],
         "copies": game["copies"],
         "beingSold": game["beingSold"],
         "description": game["description"],
-        "year": game.get("year", game.get("Year", 2020)),
+        "year": game.get("year", 2020)
         "rating": avg_rating,
     }
 
@@ -152,15 +153,28 @@ def parse_range(val, is_float=False):
         v = to_num(val)
         return v, v
 
+#helper fucntions and classes(create your own ;])
+class Player(BaseModel):
+    id:  = Field)
+
 
 # actual shit
-@app.get("/")
+@app.get("/", tags=["home"])
 def greet():
     if toggle == 0:
         user = "guest"
     else:
         user = CURRENT_USER["uname"]
     return "Hi There, I am healthy wealthy & wise! and you are " + user + " i hope"
+
+
+@app.get("/health", status_code = 200, tags=["home"], summary = "checks server health.")
+def health():
+    return {"status" : "ok"}
+
+
+@app.post("/create",status_code = 201, tags=["home"], summary = "signing up new users.")
+def create():
 
 
 @app.get("/games", response_model=list[GameOut], tags=["games"], summary="List games")
@@ -182,6 +196,7 @@ def list_games(
         item = game_view(game)
         if publisher and publisher.lower() not in item["publisher"].lower():
             continue
+        
         if min_rating is not None and item["rating"] < min_rating:
             continue
         if max_rating is not None and item["rating"] > max_rating:
@@ -206,6 +221,8 @@ def list_games(
 @app.get("/games/{game_id}"), response_model=GameOut, tags=["games"], summary="get a game")
 def get_game(game_id: str):
     for game in GAMES:
-        if (game["id" == game_id]):
+        if (game["id"] == game_id):
             return game_view(game)
     raise HTTPException(status_code=404,"Game Not Found")
+
+
