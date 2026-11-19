@@ -11,16 +11,7 @@ app = FastAPI(
 )
 
 # Defaults (starters)
-default_game = {
-    "id": "game1",
-    "title": "Lord of the Mysteries",
-    "publisher": "",
-    "price": 0,
-    "copies": 1_000_000,
-    "beingSold": False,
-    "description": "i like moomos and niggets.",
-    "Year": 2020
-}
+default_game = {"id": "lotm","title": "Lord of the Mysteries","publisher": "","price": 0,"copies": 1_000_000,"beingSold": False,"description": "i like moomos and niggets.","Year": 2020}
 default_player = {
     "id": "play1",
     "uname": "adam",
@@ -152,6 +143,11 @@ def parse_range(val, is_float=False):
         v = to_num(val)
         return v, v
 
+def isSubstring(full, search) -> bool:
+    full = " ".join(full.split())
+    search = " ".join(search.split())
+
+    return search in full
 
 # actual shit
 @app.get("/")
@@ -171,6 +167,7 @@ def list_games(
     beingSold: bool | None = None,
     year: str | None = None,
     rating: str | None = None,
+    search: str | None = None
 ):
     min_rating, max_rating = parse_range(rating, is_float=True)
     min_price, max_price = parse_range(price)
@@ -200,12 +197,14 @@ def list_games(
             continue
         if beingSold is not None and item["beingSold"] != beingSold:
             continue
+        if search is not None and not isSubstring(item["title"].lower(), search.lower()):
+            continue
         result.append(item)
     return result
 
-@app.get("/games/{game_id}"), response_model=GameOut, tags=["games"], summary="get a game")
+@app.get("/games/{game_id}", response_model=GameOut, tags=["games"], summary="get a game")
 def get_game(game_id: str):
     for game in GAMES:
-        if (game["id" == game_id]):
+        if game["id"] == game_id:
             return game_view(game)
-    raise HTTPException(status_code=404,"Game Not Found")
+    raise HTTPException(status_code=404, detail="Game Not Found")

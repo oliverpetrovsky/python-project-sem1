@@ -1,0 +1,10 @@
+[
+  {
+    "id": "pub1",
+    "uname": "eve_games",
+    "pwd": "special_password",
+    "games": [
+      "lotm"
+    ]
+  }
+]

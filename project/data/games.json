@@ -1,0 +1,13 @@
+[
+  {
+    "id": "lotm",
+    "title": "Lord of the Mysteries",
+    "publisher": "",
+    "price": 0,
+    "copies": 1000000,
+    "beingSold": false,
+    "description": "i like moomos and niggets.",
+    "Year": 2020,
+    "publisher_id": "eve_games"
+  }
+]

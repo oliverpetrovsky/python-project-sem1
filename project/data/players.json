@@ -1,0 +1,11 @@
+[
+  {
+    "id": "play1",
+    "uname": "adam",
+    "pwd": "password",
+    "balance": 500,
+    "games": [
+      "lotm"
+    ]
+  }
+]
