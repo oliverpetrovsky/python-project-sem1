@@ -11,7 +11,12 @@ app = FastAPI(
 )
 
 # Defaults (starters)
-global count = 0
+
+# Test your code's functionality with players, publishers, and users that aren't logged in
+# 0 -> not logged in
+# 1 -> Player
+# 2 -> Publisher
+global mode = 0
 default_game = {
     "id": "game1",
     "title": "Lord of the Mysteries",
@@ -73,13 +78,8 @@ def load_data(path, starter):
         return json.load(file)
 
 
-# Test your code's functionality with players, publishers, and users that aren't logged in
-# 0 -> not logged in
-# 1 -> Player
-# 2 -> Publisher
-toggle = 0
 CURRENT_USER = None
-match toggle:
+match mode:
     case 1:
         CURRENT_USER = default_player
     case 2:
@@ -154,9 +154,10 @@ def parse_range(val, is_float=False):
         return v, v
 
 #helper fucntions and classes(create your own ;])
-class Player(BaseModel):
-    id:  = Field)
-
+class PlayerIn(BaseModel):
+    id: int = max([user["id"] for user in PLAYERS+PUBLISHERS]) + 1
+    uname: str = Field(min_length=1, max_length=50, examples="Roronoa Thunder")
+    pwd: str = Field(min_length=8, max_length=20, pwd.isalpha()=False, pwd.isnum()=False, pwd.isalnum()=True)
 
 # actual shit
 @app.get("/", tags=["home"])
