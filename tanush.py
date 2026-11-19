@@ -158,6 +158,15 @@ class PlayerIn(BaseModel):
     id: int = max([user["id"] for user in PLAYERS+PUBLISHERS]) + 1
     uname: str = Field(min_length=1, max_length=50, examples="Roronoa Thunder")
     pwd: str = Field(min_length=8, max_length=20, pwd.isalpha()=False, pwd.isnum()=False, pwd.isalnum()=True)
+    balance: int = Field(min_value = 0)
+    games: list[int]
+
+class PublisherIn(BaseModel):
+    id: int = max([user["id"] for user in PLAYERS+PUBLISHERS]) + 1
+    uname: str = Field(min_length=1, max_length=50, examples="Roronoa Thunder")
+    pwd: str = Field(min_length=8, max_length=20, pwd.isalpha()=False, pwd.isnum()=False, pwd.isalnum()=True)
+    games: list[int]
+
 
 # actual shit
 @app.get("/", tags=["home"])
@@ -176,7 +185,7 @@ def health():
 
 @app.post("/create",status_code = 201, tags=["home"], summary = "signing up new users.")
 def create():
-
+    
 
 @app.get("/games", response_model=list[GameOut], tags=["games"], summary="List games")
 def list_games(
