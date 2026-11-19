@@ -14,8 +14,8 @@ this is gonna be the most efficient project to earn full in history.
   - [ ] `PATCH /games/{game_id}` — Publisher: Update a game
   - [ ] `DELETE /games/{game_id}` — Publisher: Delete a game
 - Tanush's work
-  - [ ] `GET /games` — All: List all games
-  - [ ] `GET /games/{game_id}` — All: Get game details
+  - [x] `GET /games` — All: List all games
+  - [x] `GET /games/{game_id}` — All: Get game details
 - Rishabh's work
   - [ ] `POST /games/{game_id}/review` — Player: Submit a review
   - [ ] `GET /games/{game_id}/reviews` — All: Get game reviews
