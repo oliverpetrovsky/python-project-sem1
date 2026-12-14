@@ -717,7 +717,7 @@ class UserPatch(BaseModel):
     def check_pwd(cls,pwd):
         if pwd == None:
             return None
-        elif any(c.isalpha() for c in pwd) and any(c.isdigit() for c in pwd):
+        elif pwd.isalnum() and not pwd.isalpha() and not pwd.isdigit():
             return pwd
         else:
             raise ValueError("Password must contain both letters and numbers.")
