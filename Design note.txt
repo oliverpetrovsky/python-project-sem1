@@ -1,4 +1,4 @@
-               DESIGN NOTE - GAME MANAGEMENT API (FastAPI Steam Clone)
+DESIGN NOTE - GAME MANAGEMENT API 
 1. DOMAIN
 A digital game store and library. Publishers list and manage games; players top
 up a wallet, buy games, and review games they own.
@@ -13,10 +13,10 @@ Stored records:
              description, year
   Review     id, game, player, description, rating
   Purchase   id, player, game, price (paid), purchased_on
-Schemas:
-  In:  UserSignUp, UserLogin, UserPatch, GameCreate, GameUpdate, ReviewIn,
+Classes used:
+  Input:  UserSignUp, UserLogin, UserPatch, GameCreate, GameUpdate, ReviewIn,
        TopupIn
-  Out: UserOut (no password), GameOut (adds average rating), ReviewOut,
+  Output: UserOut (no password), GameOut (adds average rating), ReviewOut,
        TopupOut, PurchaseOut
 
 3. ROLES AND PERMISSIONS
@@ -30,9 +30,9 @@ One server-wide session, no tokens; it starts as the default player.
 4. RULES
 Accounts
   - Usernames are unique across players and publishers.
-  - Sign up: uname 1-50 chars; pwd 8-20, letters and digits only, both needed.
-  - Update: uname 8-30; pwd 8-30, needs a letter and a digit.
-  - New players start with balance 0 and an empty library.
+  - Sign up and Update: uname 1-50 chars; pwd 8-30, letters and digits only, both needed.
+  - New players start with balance 0 and an empty library
+  - New publishers start with no games and must publish seperately
   - A publisher's rename is carried over to their games.
 Games
   - Publisher chooses a unique id. Title required; price, copies, year >= 0.
@@ -52,6 +52,3 @@ Reviews
 5. MAIN STATUS CODES
   401 not logged in   403 wrong role / not your game   404 not found
   409 conflict (duplicate, unowned, can't buy)         422 invalid input
-6. KNOWN LIMITATIONS
-Plain-text passwords; single shared session; no file locking; an unreadable data
-file is overwritten with starter data.
