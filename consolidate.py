@@ -168,30 +168,42 @@ def game_view(game):
     }
 # Tanush's part
 def parse_range(val, is_float=False):
+    # Return unbounded range if input is empty or None
     if not val:
         return None, None
     try:
+        # Normalize input to a stripped string
         val = str(val).strip()
+        # Offset used to convert strict inequalities (> or <) into inclusive bounds
         step = 0.01 if is_float else 1
+        # Choose numeric parser based on expected type
         to_num = float if is_float else int
+
+        # Handle inclusive lower bound (>= x)
         if val.startswith(">="):
             return to_num(val[2:].strip()), None
+        # Handle inclusive upper bound (<= x)
         elif val.startswith("<="):
             return None, to_num(val[2:].strip())
+        # Handle strict lower bound (> x) by shifting up by one step
         elif val.startswith(">"):
             return to_num(val[1:].strip()) + step, None
+        # Handle strict upper bound (< x) by shifting down by one step
         elif val.startswith("<"):
             return None, to_num(val[1:].strip()) - step
+        # Handle exact equality (== x or = x) as a closed single-value range
         elif val.startswith("=="):
             v = to_num(val[2:].strip())
             return v, v
         elif val.startswith("="):
             v = to_num(val[1:].strip())
             return v, v
+        # Default to exact match when no operator prefix is given
         else:
             v = to_num(val)
             return v, v
     except ValueError:
+        # Surface invalid numeric values as an HTTP 422 Unprocessable Entity error
         raise HTTPException(status_code=422, detail=f"Invalid filter value: {val}")
 
 @app.get("/games", response_model=list[GameOut], tags=["games"], summary="List games")
