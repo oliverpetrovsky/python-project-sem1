@@ -92,7 +92,6 @@ match toggle:
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
-# ADDED: each data file path is defined once here
 PLAYERS_FILE = os.path.join(DATA_DIR, "players.json")
 PUBLISHERS_FILE = os.path.join(DATA_DIR, "publishers.json")
 GAMES_FILE = os.path.join(DATA_DIR, "games.json")
@@ -119,7 +118,7 @@ def find_game(game_id):
             return game
     raise HTTPException(status_code=404, detail="Game Not Found")
 
-# Helpers  by ?
+# Helpers  by Harsh
 def current_player():
     if CURRENT_USER is None:
         raise HTTPException(status_code=401, detail="You are not logged in")
@@ -171,7 +170,6 @@ def game_view(game):
 def parse_range(val, is_float=False):
     if not val:
         return None, None
-    # ADDED: try/except so a value like price=cheap returns 422 instead of crashing with 500
     try:
         val = str(val).strip()
         step = 0.01 if is_float else 1
@@ -241,7 +239,6 @@ def list_games(
 
 @app.get("/games/{game_id}", response_model=GameOut, tags=["games"], summary="get a game")
 def get_game(game_id: str):
-    # CHANGED: uses find_game() instead of its own loop
     return game_view(find_game(game_id))
 
 # Rishabh's part
@@ -278,7 +275,7 @@ def submit_review(game_id: str, review: ReviewIn):
     if toggle != 1:
         raise HTTPException(status_code=403, detail="Only players can submit reviews")                     #publishers cannot submit a review
 
-    find_game(game_id)  # CHANGED: gives the same 404 as before
+    find_game(game_id)
 
     if game_id not in CURRENT_USER.get("games", []):                                                       #if the user doesn't own the game
         raise HTTPException(status_code=409, detail="You must own this game to review it")
@@ -301,8 +298,7 @@ def submit_review(game_id: str, review: ReviewIn):
 
 @app.get("/games/{game_id}/reviews", response_model=list[ReviewOut], tags=["reviews"], summary="ALL: Get game reviews")
 def get_reviews(game_id: str):
-
-    find_game(game_id)  # CHANGED: gives the same 404 as before
+    find_game(game_id)  
     return [r for r in REVIEWS if r["game"] == game_id]                                                  #returns those reviews which have the game_id in question
 
 # Abhinav's part
@@ -507,7 +503,7 @@ def greet():
         user = "guest"
     else:
         user = CURRENT_USER["uname"]
-    return "Hi There, I am healthy wealthy & wise! and you are " + user + " i hope"
+    return "You are " + user + "!"
 
 
 @app.get("/health", status_code=200, tags=["home"], summary="checks server health.")
@@ -702,7 +698,7 @@ class UserPatch(BaseModel):
         max_length=30,
     )
 
-    # For pydantic to validate usernames
+    # For pydantic to validate usernames: Name must be unique
     @field_validator("uname")
     @classmethod
     def check_uname(cls, uname):
@@ -711,7 +707,7 @@ class UserPatch(BaseModel):
         else:
             return uname
 
-    # For pydantic to validate pwd
+    # For pydantic to validate pwd: Must contain numbers and digits.
     @field_validator("pwd")
     @classmethod
     def check_pwd(cls,pwd):
