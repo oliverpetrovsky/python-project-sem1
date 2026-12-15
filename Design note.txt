@@ -25,7 +25,7 @@ Classes used:
   Logged in  GET /me, PATCH /me, GET /purchases
   Player     POST /me/topup, /purchase?game_id=, /games/{id}/review
   Publisher  POST /games; PATCH and DELETE /games/{id} (own games only)
-One server-wide session, no tokens; it starts as the default player.
+One server-wide session, no tokens; It starts as a guest user (toggle = 0).
 
 4. RULES
 Accounts
