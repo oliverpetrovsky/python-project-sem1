@@ -688,8 +688,8 @@ class UserPatch(BaseModel):
     uname: str | None = Field(
         None,
         title="Username",
-        min_length=8,
-        max_length=30,
+        min_length=1,
+        max_length=50,
     )
     pwd: str | None = Field(
         None,
