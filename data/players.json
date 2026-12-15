@@ -1,0 +1,28 @@
+[
+  {
+    "id": "play1",
+    "uname": "adam",
+    "pwd": "newpass123",
+    "balance": 500,
+    "games": [
+      "lotm"
+    ]
+  },
+  {
+    "id": "play2",
+    "uname": "gamer_ravi",
+    "pwd": "ravi12345",
+    "balance": 0,
+    "games": [
+      "elden",
+      "hades"
+    ]
+  },
+  {
+    "id": "play3",
+    "uname": "gamer_meera",
+    "pwd": "meera1234",
+    "balance": 250,
+    "games": []
+  }
+]

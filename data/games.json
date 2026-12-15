@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lotm",
+    "title": "Lord of the Mysteries",
+    "publisher": "eve_games",
+    "price": 0,
+    "copies": 1000000,
+    "beingSold": false,
+    "description": "A story of mystery, ritual and hidden powers.",
+    "year": 2020
+  },
+  {
+    "id": "celeste",
+    "title": "Celeste Deluxe",
+    "publisher": "studio_nova",
+    "price": 150,
+    "copies": 0,
+    "beingSold": true,
+    "description": "Climb",
+    "year": 2019
+  },
+  {
+    "id": "elden",
+    "title": "Elden Ring",
+    "publisher": "studio_nova",
+    "price": 900,
+    "copies": 4,
+    "beingSold": true,
+    "description": "",
+    "year": 2022
+  },
+  {
+    "id": "hades",
+    "title": "Hades",
+    "publisher": "studio_nova",
+    "price": 100,
+    "copies": 1,
+    "beingSold": true,
+    "description": "Escape the underworld",
+    "year": 2021
+  }
+]

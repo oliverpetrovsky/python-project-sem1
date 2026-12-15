@@ -1,0 +1,30 @@
+[
+  {
+    "id": "pur1",
+    "player": "play2",
+    "game": "hades",
+    "price": 250,
+    "purchased_on": "2026-12-15"
+  },
+  {
+    "id": "pur2",
+    "player": "play2",
+    "game": "elden",
+    "price": 900,
+    "purchased_on": "2026-12-15"
+  },
+  {
+    "id": "pur3",
+    "player": "play3",
+    "game": "hades",
+    "price": 250,
+    "purchased_on": "2026-12-15"
+  },
+  {
+    "id": "pur4",
+    "player": "play2",
+    "game": "hades",
+    "price": 100,
+    "purchased_on": "2026-12-15"
+  }
+]
