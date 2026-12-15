@@ -42,13 +42,14 @@ Games
   - Listing filters: publisher, title search, beingSold, and price / copies /
     year / rating with =, ==, >, <, >=, <=.
 Money and purchases
-  - Top-up: 1 to 10,000 per request.
+  - Top-up: 1 to 10,000 per request, added to the player's wallet.
   - Buy only if on sale, not owned, copies > 0 and balance >= price.
   - A sale deducts the balance, adds to the library, reduces copies by 1 and
-    records the price. Publishers are not credited.
+    records the price. Publishers are not credited, because they do not have wallets.
   - Players see their purchases; publishers see sales of their current games.
 Reviews
   - Players only, owned games only, one per game. Text 1-500 chars, rating 0-5.
 5. MAIN STATUS CODES
+  200 operation successful
   401 not logged in   403 wrong role / not your game   404 not found
   409 conflict (duplicate, unowned, can't buy)         422 invalid input
